@@ -18,6 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Inter+Tight:wght@500;600;800&display=swap" rel="stylesheet">
+<script>window.SALE_END=Date.UTC(2027,0,6,22,59);if(Date.now()<SALE_END)document.documentElement.classList.add('xmas')</script>
 <style>
 /* VOICE: a confident indie tool brand, short and direct, like its reels.
    IDEA: a fork in the road - two product thumbnails, one per store, pick yours.
@@ -76,32 +77,97 @@ footer{margin-top:22px;text-align:center;color:#6d6d6d;font-size:13px}
 @keyframes up{to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.in{opacity:1;transform:none;animation:none}.store,.bundle{transition:none}}
 @media(max-width:360px){.go{font-size:14px}.tool{grid-template-columns:60px minmax(0,1fr)}.tool img{width:60px;height:60px}}
+
+/* CHRISTMAS: everything below only applies while <html class="xmas"> is on (until 6 Jan 2027 23:59 CET) */
+.only{display:none}
+.xmas{--red:#d3222f;--redd:#8f101b;--gold:#ffd166}
+.xmas body{background:radial-gradient(120% 50% at 50% 0%,#17342a 0%,#0e1a18 42%,var(--bg) 78%) no-repeat,var(--bg)}
+.xmas .only{display:block}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.xmas .lights{position:absolute;top:0;left:0;width:100%;height:46px;overflow:hidden;pointer-events:none}
+.lights svg{position:absolute;top:0;left:50%;transform:translateX(-50%);width:1920px;height:46px}
+.lights circle{animation:tw 2.4s ease-in-out infinite}
+.lights circle:nth-of-type(3n+1){animation-delay:.8s}.lights circle:nth-of-type(3n+2){animation-delay:1.6s}
+@keyframes tw{50%{opacity:.35}}
+.xmas .wrap{position:relative;padding-top:74px;padding-bottom:20px}
+.xmas .mark{position:relative;display:inline-block}
+.xmas .hat{position:absolute;left:-.17em;top:-.31em;width:.72em;height:auto;transform:rotate(-14deg)}
+.sale{position:relative;margin-top:44px;border-radius:24px;background:repeating-linear-gradient(-45deg,#fff 0 14px,var(--red) 14px 28px);padding:8px;color:#fff;transition:transform .25s ease}
+.xmas .sale:hover{transform:translateY(-3px)}
+.sale .in2{display:block;border-radius:17px;background:radial-gradient(120% 120% at 50% 0%,var(--red),var(--redd));padding:34px 14px 20px;text-align:center}
+.sale .t{display:block;font-family:Oswald,"Arial Narrow",Impact,sans-serif;font-weight:700;text-transform:uppercase;line-height:1;font-size:clamp(30px,9.4vw,52px);letter-spacing:.01em}
+.sale .p{display:block;font-family:Oswald,"Arial Narrow",Impact,sans-serif;font-weight:700;line-height:1;font-size:clamp(88px,28.5vw,176px);letter-spacing:-.03em;margin:.04em .06em .06em 0;text-shadow:0 .035em 0 rgba(0,0,0,.28)}
+.sale .d{display:block;font-weight:600;font-size:17px;text-wrap:balance}
+.cd{display:flex;justify-content:center;gap:8px;margin-top:16px}
+.cd span{width:62px;padding:8px 0 7px;border-radius:12px;background:rgba(0,0,0,.28);font-size:13px;line-height:1.2}
+.cd b{display:block;font-size:25px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.sale .cta{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;margin-top:16px;border-radius:14px;background:#fff;color:var(--redd);font-weight:800;font-size:17px}
+.cta svg{width:18px;height:18px}
+.cap{position:absolute;left:-3px;top:-13px;width:calc(100% + 6px);height:34px;pointer-events:none;filter:drop-shadow(0 2px 1px rgba(20,50,70,.28))}
+.xmas .q{margin-top:40px;margin-bottom:24px}
+.xmas .store{position:relative;overflow:visible}
+.xmas .store .head{padding-top:26px}
+.xmas .store .go{border-radius:0 0 17px 17px}
+.xmas .bundle{position:relative;margin-top:32px;padding-top:24px}
+html:not(.xmas) .pr{display:none}
+.xmas .pr{display:inline-block;white-space:nowrap}
+.pr s{color:#a5a5a5;font-weight:500;margin-right:6px}
+.pr em{font-style:normal;font-weight:800;color:var(--gold)}
+.xmas .bundle .pr{flex:none;margin-left:auto;text-align:right;font-size:20px;line-height:1.15}
+.xmas .bundle .pr s{display:block;margin:0;font-size:14px;color:#bfd5ca}
+.xmas .bundle .arr{margin-left:0}
+@media(max-width:420px){.xmas .bundle .arr{display:none}}
+.tool .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.tool .top .pr{font-size:16px;color:inherit}
+.xmas footer{color:#a9b5b0}
+.scene{margin-top:26px;height:150px;position:relative;overflow:hidden}
+.scene svg{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:1920px;height:150px}
+.tool .top b{white-space:nowrap}
+@media(max-width:360px){.cd span{width:56px}.tool .top b{font-size:15px}.tool .top .pr{font-size:14px}.pr s{margin-right:4px}.xmas .bundle{gap:10px;padding-left:14px;padding-right:14px}}
+@media(prefers-reduced-motion:reduce){.lights circle{animation:none}.sale{transition:none}}
 </style>
 </head>
 <body>
+<canvas id="snow" class="only" aria-hidden="true"></canvas>
+<div class="lights only" aria-hidden="true"><svg viewBox="0 0 1920 46"><path d="M0 4Q60 34 120 4M120 4Q180 34 240 4M240 4Q300 34 360 4M360 4Q420 34 480 4M480 4Q540 34 600 4M600 4Q660 34 720 4M720 4Q780 34 840 4M840 4Q900 34 960 4M960 4Q1020 34 1080 4M1080 4Q1140 34 1200 4M1200 4Q1260 34 1320 4M1320 4Q1380 34 1440 4M1440 4Q1500 34 1560 4M1560 4Q1620 34 1680 4M1680 4Q1740 34 1800 4M1800 4Q1860 34 1920 4" fill="none" stroke="#39443f" stroke-width="2"/><rect x="19.1" y="11.9" width="5" height="5" fill="#39443f"/><circle cx="21.6" cy="21.9" r="5.5" fill="#ff4d4d"/><rect x="57.5" y="18.0" width="5" height="5" fill="#39443f"/><circle cx="60.0" cy="28.0" r="5.5" fill="#3ee68f"/><rect x="95.9" y="11.9" width="5" height="5" fill="#39443f"/><circle cx="98.4" cy="21.9" r="5.5" fill="#ffd166"/><rect x="139.1" y="11.9" width="5" height="5" fill="#39443f"/><circle cx="141.6" cy="21.9" r="5.5" fill="#5cc8ff"/><rect x="177.5" y="18.0" width="5" height="5" fill="#39443f"/><circle cx="180.0" cy="28.0" r="5.5" fill="#ff4d4d"/><rect x="215.9" y="11.9" width="5" height="5" fill="#39443f"/><circle cx="218.4" cy="21.9" r="5.5" fill="#3ee68f"/><rect x="259.1" y="11.9" width="5" height="5" fill="#39443f"/><circle cx="261.6" cy="21.9" r="5.5" fill="#ffd166"/><rect x="297.5" y="18.0" width="5" height="5" fill="#39443f"/><circle cx="300.0" cy="28.0" r="5.5" fill="#5cc8ff"/><rect x="335.9" y="11.9" width="5" height="5" fill="#39443f"/><circle cx="338.4" cy="21.9" r="5.5" fill="#ff4d4d"/><rect x="379.1" y="11.9" width="5" height="5" fill="#39443f"/><circle cx="381.6" cy="21.9" r="5.5" fill="#3ee68f"/><rect x="417.5" y="18.0" width="5" height="5" fill="#39443f"/><circle cx="420.0" cy="28.0" r="5.5" fill="#ffd166"/><rect x="455.9" y="11.9" width="5" height="5" fill="#39443f"/><circle cx="458.4" cy="21.9" r="5.5" fill="#5cc8ff"/><rect x="499.1" y="11.9" width="5" height="5" fill="#39443f"/><circle cx="501.6" cy="21.9" r="5.5" fill="#ff4d4d"/><rect x="537.5" y="18.0" width="5" height="5" fill="#39443f"/><circle cx="540.0" cy="28.0" r="5.5" fill="#3ee68f"/><rect x="575.9" y="11.9" width="5" height="5" fill="#39443f"/><circle cx="578.4" cy="21.9" r="5.5" fill="#ffd166"/><rect x="619.1" y="11.9" width="5" height="5" fill="#39443f"/><circle cx="621.6" cy="21.9" r="5.5" fill="#5cc8ff"/><rect x="657.5" y="18.0" width="5" height="5" fill="#39443f"/><circle cx="660.0" cy="28.0" r="5.5" fill="#ff4d4d"/><rect x="695.9" y="11.9" width="5" height="5" fill="#39443f"/><circle cx="698.4" cy="21.9" r="5.5" fill="#3ee68f"/><rect x="739.1" y="11.9" width="5" height="5" fill="#39443f"/><circle cx="741.6" cy="21.9" r="5.5" fill="#ffd166"/><rect x="777.5" y="18.0" width="5" height="5" fill="#39443f"/><circle cx="780.0" cy="28.0" r="5.5" fill="#5cc8ff"/><rect x="815.9" y="11.9" width="5" height="5" fill="#39443f"/><circle cx="818.4" cy="21.9" r="5.5" fill="#ff4d4d"/><rect x="859.1" y="11.9" width="5" height="5" fill="#39443f"/><circle cx="861.6" cy="21.9" r="5.5" fill="#3ee68f"/><rect x="897.5" y="18.0" width="5" height="5" fill="#39443f"/><circle cx="900.0" cy="28.0" r="5.5" fill="#ffd166"/><rect x="935.9" y="11.9" width="5" height="5" fill="#39443f"/><circle cx="938.4" cy="21.9" r="5.5" fill="#5cc8ff"/><rect x="979.1" y="11.9" width="5" height="5" fill="#39443f"/><circle cx="981.6" cy="21.9" r="5.5" fill="#ff4d4d"/><rect x="1017.5" y="18.0" width="5" height="5" fill="#39443f"/><circle cx="1020.0" cy="28.0" r="5.5" fill="#3ee68f"/><rect x="1055.9" y="11.9" width="5" height="5" fill="#39443f"/><circle cx="1058.4" cy="21.9" r="5.5" fill="#ffd166"/><rect x="1099.1" y="11.9" width="5" height="5" fill="#39443f"/><circle cx="1101.6" cy="21.9" r="5.5" fill="#5cc8ff"/><rect x="1137.5" y="18.0" width="5" height="5" fill="#39443f"/><circle cx="1140.0" cy="28.0" r="5.5" fill="#ff4d4d"/><rect x="1175.9" y="11.9" width="5" height="5" fill="#39443f"/><circle cx="1178.4" cy="21.9" r="5.5" fill="#3ee68f"/><rect x="1219.1" y="11.9" width="5" height="5" fill="#39443f"/><circle cx="1221.6" cy="21.9" r="5.5" fill="#ffd166"/><rect x="1257.5" y="18.0" width="5" height="5" fill="#39443f"/><circle cx="1260.0" cy="28.0" r="5.5" fill="#5cc8ff"/><rect x="1295.9" y="11.9" width="5" height="5" fill="#39443f"/><circle cx="1298.4" cy="21.9" r="5.5" fill="#ff4d4d"/><rect x="1339.1" y="11.9" width="5" height="5" fill="#39443f"/><circle cx="1341.6" cy="21.9" r="5.5" fill="#3ee68f"/><rect x="1377.5" y="18.0" width="5" height="5" fill="#39443f"/><circle cx="1380.0" cy="28.0" r="5.5" fill="#ffd166"/><rect x="1415.9" y="11.9" width="5" height="5" fill="#39443f"/><circle cx="1418.4" cy="21.9" r="5.5" fill="#5cc8ff"/><rect x="1459.1" y="11.9" width="5" height="5" fill="#39443f"/><circle cx="1461.6" cy="21.9" r="5.5" fill="#ff4d4d"/><rect x="1497.5" y="18.0" width="5" height="5" fill="#39443f"/><circle cx="1500.0" cy="28.0" r="5.5" fill="#3ee68f"/><rect x="1535.9" y="11.9" width="5" height="5" fill="#39443f"/><circle cx="1538.4" cy="21.9" r="5.5" fill="#ffd166"/><rect x="1579.1" y="11.9" width="5" height="5" fill="#39443f"/><circle cx="1581.6" cy="21.9" r="5.5" fill="#5cc8ff"/><rect x="1617.5" y="18.0" width="5" height="5" fill="#39443f"/><circle cx="1620.0" cy="28.0" r="5.5" fill="#ff4d4d"/><rect x="1655.9" y="11.9" width="5" height="5" fill="#39443f"/><circle cx="1658.4" cy="21.9" r="5.5" fill="#3ee68f"/><rect x="1699.1" y="11.9" width="5" height="5" fill="#39443f"/><circle cx="1701.6" cy="21.9" r="5.5" fill="#ffd166"/><rect x="1737.5" y="18.0" width="5" height="5" fill="#39443f"/><circle cx="1740.0" cy="28.0" r="5.5" fill="#5cc8ff"/><rect x="1775.9" y="11.9" width="5" height="5" fill="#39443f"/><circle cx="1778.4" cy="21.9" r="5.5" fill="#ff4d4d"/><rect x="1819.1" y="11.9" width="5" height="5" fill="#39443f"/><circle cx="1821.6" cy="21.9" r="5.5" fill="#3ee68f"/><rect x="1857.5" y="18.0" width="5" height="5" fill="#39443f"/><circle cx="1860.0" cy="28.0" r="5.5" fill="#ffd166"/><rect x="1895.9" y="11.9" width="5" height="5" fill="#39443f"/><circle cx="1898.4" cy="21.9" r="5.5" fill="#5cc8ff"/></svg></div>
 <div class="wrap">
   <header>
-    <h1 class="mark">Better<i></i></h1>
+    <h1 class="mark"><svg class="hat only" viewBox="0 0 120 86" aria-hidden="true"><path fill="#d3222f" d="M14 66C20 30 44 6 74 8c22 2 34 18 36 36-10-10-20-12-26-8 4 10 8 20 10 30z"/><path fill="#a5151f" d="M84 36c4 10 8 20 10 30H78c0-12 1-22 6-30z"/><rect x="6" y="58" width="96" height="22" rx="11" fill="#fff"/><circle cx="109" cy="48" r="11" fill="#fff"/></svg>Better<i></i></h1>
     <p class="sub">Filters for <b>Substance 3D Painter</b> that get rid of UV seams.</p>
   </header>
+
+  <a class="sale only" href="https://falconheart8.gumroad.com">
+    <svg class="cap only" viewBox="0 0 400 44" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M4 22C2 10 16 4 34 8 52 1 78 0 98 6c22-7 52-6 70 0 24-8 58-6 76 0 20-6 48-7 66-1 18-5 44-4 58 3 18-3 30 4 28 14-2 9-12 9-17 5-5 10-15 12-22 3-7 8-20 7-26-1-4 15-20 17-25 1-10 5-24 5-32-1-5 9-20 10-26 0-10 5-25 5-33-1-3 18-21 18-25 1-9 5-24 6-32 0-6 9-20 9-26 0-9 6-24 5-31-1-4 13-20 14-25 1-9 5-22 4-28-1-6 8-18 8-23-1-7 5-19 4-21-4z"/></svg>
+    <span class="in2">
+      <span class="t">Christmas Sale</span>
+      <span class="p">−30%</span>
+      <span class="d">Every filter and both bundles. Until January 6.</span>
+      <span class="cd" id="cd" aria-hidden="true"><span><b>0</b>days</span><span><b>0</b>hours</span><span><b>0</b>min</span><span><b>0</b>sec</span></span>
+      <span class="cta">Shop the sale <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </span>
+  </a>
 
   <p class="q">Where do you want to buy?</p>
   <nav class="fork" aria-label="Choose a store">
     <a class="store in" href="https://falconheart8.gumroad.com">
+      <svg class="cap only" viewBox="0 0 400 44" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M4 22C2 10 16 4 34 8 52 1 78 0 98 6c22-7 52-6 70 0 24-8 58-6 76 0 20-6 48-7 66-1 18-5 44-4 58 3 18-3 30 4 28 14-2 9-12 9-17 5-5 10-15 12-22 3-7 8-20 7-26-1-4 15-20 17-25 1-10 5-24 5-32-1-5 9-20 10-26 0-10 5-25 5-33-1-3 18-21 18-25 1-9 5-24 6-32 0-6 9-20 9-26 0-9 6-24 5-31-1-4 13-20 14-25 1-9 5-22 4-28-1-6 8-18 8-23-1-7 5-19 4-21-4z"/></svg>
       <span class="head"><b>Gumroad</b><i>All 4 filters</i></span>
       <img src="g_img.jpg" alt="Better Triplanar, Better Blur, Better Bevel and Better Tile" width="720" height="467">
       <span class="go">Open store <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </a>
     <a class="store art in" href="https://www.artstation.com/falconj/store">
-      <span class="head"><b>ArtStation</b><i>Blur + Triplanar</i></span>
-      <img src="a_img.jpg" alt="Better Triplanar and Better Blur" width="720" height="467">
+      <svg class="cap only" viewBox="0 0 400 44" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M4 22C2 10 16 4 34 8 52 1 78 0 98 6c22-7 52-6 70 0 24-8 58-6 76 0 20-6 48-7 66-1 18-5 44-4 58 3 18-3 30 4 28 14-2 9-12 9-17 5-5 10-15 12-22 3-7 8-20 7-26-1-4 15-20 17-25 1-10 5-24 5-32-1-5 9-20 10-26 0-10 5-25 5-33-1-3 18-21 18-25 1-9 5-24 6-32 0-6 9-20 9-26 0-9 6-24 5-31-1-4 13-20 14-25 1-9 5-22 4-28-1-6 8-18 8-23-1-7 5-19 4-21-4z"/></svg>
+      <span class="head"><b>ArtStation</b><i>Triplanar</i></span>
+      <img src="tri.jpg" alt="Better Triplanar" width="720" height="467">
       <span class="go">Open store <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </a>
   </nav>
 
   <a class="bundle in" href="https://falconheart8.gumroad.com/l/better-bundle-complete">
+    <svg class="cap only" viewBox="0 0 400 44" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M4 22C2 10 16 4 34 8 52 1 78 0 98 6c22-7 52-6 70 0 24-8 58-6 76 0 20-6 48-7 66-1 18-5 44-4 58 3 18-3 30 4 28 14-2 9-12 9-17 5-5 10-15 12-22 3-7 8-20 7-26-1-4 15-20 17-25 1-10 5-24 5-32-1-5 9-20 10-26 0-10 5-25 5-33-1-3 18-21 18-25 1-9 5-24 6-32 0-6 9-20 9-26 0-9 6-24 5-31-1-4 13-20 14-25 1-9 5-22 4-28-1-6 8-18 8-23-1-7 5-19 4-21-4z"/></svg>
     <span class="dots" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
     <span><b>Bundle Complete</b><small>All 4 filters in one download · Gumroad</small></span>
+    <span class="pr"><s>$13.49</s><em>$9.44</em></span>
     <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
   </a>
 
@@ -114,18 +180,43 @@ footer{margin-top:22px;text-align:center;color:#6d6d6d;font-size:13px}
   </div>
   <footer>Better Tools 3D · by Jorge Falcón</footer>
 </div>
+<div class="scene only" aria-hidden="true"><svg viewBox="0 0 1920 150"><path fill="#14382b" d="M40 50l20 27h-39z"/><path fill="#14382b" d="M40 66l27 30h-55z"/><path fill="#14382b" d="M40 81l35 34h-70z"/><path fill="#fff" d="M40 50l8 11q-4 3 -8 0q-4 3 -8 0z"/><path fill="#14382b" d="M158 34l24 33h-47z"/><path fill="#14382b" d="M158 53l33 36h-66z"/><path fill="#14382b" d="M158 72l43 41h-85z"/><path fill="#fff" d="M158 34l9 13q-5 4 -9 0q-5 4 -9 0z"/><path fill="#14382b" d="M276 47l21 30h-43z"/><path fill="#14382b" d="M276 64l30 33h-60z"/><path fill="#14382b" d="M276 81l38 37h-77z"/><path fill="#fff" d="M276 47l9 12q-4 4 -9 0q-4 4 -9 0z"/><path fill="#14382b" d="M394 56l17 24h-35z"/><path fill="#14382b" d="M394 70l24 27h-49z"/><path fill="#14382b" d="M394 84l31 30h-63z"/><path fill="#fff" d="M394 56l7 10q-3 3 -7 0q-3 3 -7 0z"/><path fill="#14382b" d="M512 57l17 24h-34z"/><path fill="#14382b" d="M512 70l24 26h-47z"/><path fill="#14382b" d="M512 84l30 29h-60z"/><path fill="#fff" d="M512 57l7 10q-3 3 -7 0q-3 3 -7 0z"/><path fill="#14382b" d="M630 45l22 31h-44z"/><path fill="#14382b" d="M630 63l31 34h-61z"/><path fill="#14382b" d="M630 80l39 38h-79z"/><path fill="#fff" d="M630 45l9 12q-4 4 -9 0q-4 4 -9 0z"/><path fill="#14382b" d="M748 61l20 27h-39z"/><path fill="#14382b" d="M748 77l27 30h-55z"/><path fill="#14382b" d="M748 92l35 34h-70z"/><path fill="#fff" d="M748 61l8 11q-4 3 -8 0q-4 3 -8 0z"/><path fill="#14382b" d="M866 44l24 34h-48z"/><path fill="#14382b" d="M866 63l34 37h-67z"/><path fill="#14382b" d="M866 82l43 42h-86z"/><path fill="#fff" d="M866 44l10 14q-5 4 -10 0q-5 4 -10 0z"/><path fill="#14382b" d="M984 49l19 26h-38z"/><path fill="#14382b" d="M984 64l26 29h-53z"/><path fill="#14382b" d="M984 79l34 33h-68z"/><path fill="#fff" d="M984 49l8 11q-4 3 -8 0q-4 3 -8 0z"/><path fill="#14382b" d="M1102 47l22 31h-44z"/><path fill="#14382b" d="M1102 65l31 34h-61z"/><path fill="#14382b" d="M1102 82l39 38h-79z"/><path fill="#fff" d="M1102 47l9 12q-4 4 -9 0q-4 4 -9 0z"/><path fill="#14382b" d="M1220 53l19 27h-38z"/><path fill="#14382b" d="M1220 68l27 29h-54z"/><path fill="#14382b" d="M1220 84l35 33h-69z"/><path fill="#fff" d="M1220 53l8 11q-4 3 -8 0q-4 3 -8 0z"/><path fill="#14382b" d="M1338 63l18 26h-37z"/><path fill="#14382b" d="M1338 78l26 28h-51z"/><path fill="#14382b" d="M1338 92l33 32h-66z"/><path fill="#fff" d="M1338 63l7 10q-4 3 -7 0q-4 3 -7 0z"/><path fill="#14382b" d="M1456 66l18 25h-35z"/><path fill="#14382b" d="M1456 80l25 27h-50z"/><path fill="#14382b" d="M1456 94l32 31h-64z"/><path fill="#fff" d="M1456 66l7 10q-4 3 -7 0q-4 3 -7 0z"/><path fill="#14382b" d="M1574 54l19 26h-37z"/><path fill="#14382b" d="M1574 69l26 29h-52z"/><path fill="#14382b" d="M1574 84l33 32h-67z"/><path fill="#fff" d="M1574 54l7 11q-4 3 -7 0q-4 3 -7 0z"/><path fill="#14382b" d="M1692 70l17 24h-34z"/><path fill="#14382b" d="M1692 83l24 26h-47z"/><path fill="#14382b" d="M1692 97l30 29h-60z"/><path fill="#fff" d="M1692 70l7 10q-3 3 -7 0q-3 3 -7 0z"/><path fill="#14382b" d="M1810 49l23 32h-46z"/><path fill="#14382b" d="M1810 67l32 35h-64z"/><path fill="#14382b" d="M1810 85l41 40h-82z"/><path fill="#fff" d="M1810 49l9 13q-5 4 -9 0q-5 4 -9 0z"/><path fill="#b9d3dc" d="M0 116q240-34 480-6t480-4 480 4 480-6v46H0z"/><path fill="#1d5a41" d="M86 59l22 32h-45z"/><path fill="#1d5a41" d="M86 77l32 34h-63z"/><path fill="#1d5a41" d="M86 95l40 39h-81z"/><path fill="#fff" d="M86 59l9 13q-4 4 -9 0q-4 4 -9 0z"/><path fill="#1d5a41" d="M292 66l20 29h-41z"/><path fill="#1d5a41" d="M292 82l29 31h-57z"/><path fill="#1d5a41" d="M292 99l37 35h-73z"/><path fill="#fff" d="M292 66l8 12q-4 3 -8 0q-4 3 -8 0z"/><path fill="#1d5a41" d="M559 58l23 32h-46z"/><path fill="#1d5a41" d="M559 76l32 35h-64z"/><path fill="#1d5a41" d="M559 94l41 40h-82z"/><path fill="#fff" d="M559 58l9 13q-5 4 -9 0q-5 4 -9 0z"/><path fill="#1d5a41" d="M762 53l24 34h-49z"/><path fill="#1d5a41" d="M762 72l34 37h-68z"/><path fill="#1d5a41" d="M762 92l44 42h-87z"/><path fill="#fff" d="M762 53l10 14q-5 4 -10 0q-5 4 -10 0z"/><path fill="#1d5a41" d="M1173 38l29 40h-58z"/><path fill="#1d5a41" d="M1173 61l40 44h-81z"/><path fill="#1d5a41" d="M1173 84l52 50h-104z"/><path fill="#fff" d="M1173 38l12 16q-6 5 -12 0q-6 5 -12 0z"/><path fill="#1d5a41" d="M1371 52l25 34h-49z"/><path fill="#1d5a41" d="M1371 72l34 38h-69z"/><path fill="#1d5a41" d="M1371 91l44 43h-89z"/><path fill="#fff" d="M1371 52l10 14q-5 4 -10 0q-5 4 -10 0z"/><path fill="#1d5a41" d="M1632 61l22 31h-44z"/><path fill="#1d5a41" d="M1632 79l31 34h-61z"/><path fill="#1d5a41" d="M1632 96l39 38h-79z"/><path fill="#fff" d="M1632 61l9 12q-4 4 -9 0q-4 4 -9 0z"/><path fill="#1d5a41" d="M1831 61l22 31h-44z"/><path fill="#1d5a41" d="M1831 79l31 34h-61z"/><path fill="#1d5a41" d="M1831 96l39 38h-79z"/><path fill="#fff" d="M1831 61l9 12q-4 4 -9 0q-4 4 -9 0z"/><path fill="#fff" d="M0 134q200-24 420-6t540-6 520 6 440-8v30H0z"/></svg></div>
 <script>
 {
   const G='https://falconheart8.gumroad.com/l/', A='https://www.artstation.com/falconj/store';
   const T=[
-    ['blur.jpg','Better Blur','Blurs masks on the 3D surface. No UV seams.',G+'better-blur',true],
-    ['tri.jpg','Better Triplanar','Triplanar projection without the visible seam.',G+'oqdnuh',true],
-    ['bevel.jpg','Better Bevel','Bevelled edges in Painter, no UV seams.',G+'better-bevel',false],
-    ['tile.jpg','Better Tile','Turns any texture into a seamless tile.',G+'better-tile',false]
+    ['blur.jpg','Better Blur','Blurs masks on the 3D surface. No UV seams.',G+'better-blur',false,'4.99','3.49'],
+    ['tri.jpg','Better Triplanar','Triplanar projection without the visible seam.',G+'oqdnuh',true,'3.49','2.44'],
+    ['bevel.jpg','Better Bevel','Bevelled edges in Painter, no UV seams.',G+'better-bevel',false,'3.49','2.44'],
+    ['tile.jpg','Better Tile','Turns any texture into a seamless tile.',G+'better-tile',false,'4.99','3.49']
   ];
-  document.getElementById('tools').innerHTML=T.map(([img,n,d,g,a])=>
-    `<div class="tool"><img src="${img}" alt="${n}" width="72" height="72" loading="lazy"><div><b>${n}</b><span>${d}</span>`+
+  document.getElementById('tools').innerHTML=T.map(([img,n,d,g,a,p,o])=>
+    `<div class="tool"><img src="${img}" alt="${n}" width="72" height="72" loading="lazy"><div><div class="top"><b>${n}</b><span class="pr"><s>$${p}</s><em>$${o}</em></span></div><span>${d}</span>`+
     `<div class="btns"><a class="g" href="${g}">Gumroad</a>${a?`<a href="${A}">ArtStation</a>`:''}</div></div></div>`).join('');
+}
+if(document.documentElement.classList.contains('xmas')){
+  const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const box=[...document.querySelectorAll('#cd b')];
+  const tick=()=>{
+    const t=Math.floor((SALE_END-Date.now())/1000);
+    if(t<=0){document.documentElement.classList.remove('xmas');clearInterval(timer);return}
+    [t/86400,t/3600%24,t/60%60,t%60].forEach((v,i)=>box[i].textContent=String(Math.floor(v)).padStart(i?2:1,'0'));
+  };
+  const timer=setInterval(tick,1000);tick();
+
+  const c=document.getElementById('snow'),x=c.getContext('2d');let W,H,F=[],last=0,wind=0;
+  const flake=y=>{const z=Math.random();return{x:Math.random()*W,y:y??Math.random()*H,r:.8+z*z*3.4,v:22+z*62,a:.35+z*.5,s:Math.random()*6.3,k:8+Math.random()*18}};
+  const size=()=>{const w=innerWidth,h=innerHeight,d=Math.min(devicePixelRatio||1,2);
+    if(w===W&&Math.abs(h-H)<120)return;   // the phone's address bar must not restart the snow
+    W=w;H=h;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
+    F=Array.from({length:Math.min(150,Math.round(W*H/5200))},()=>flake());if(still)draw(0)};
+  const draw=dt=>{x.clearRect(0,0,W,H);x.fillStyle='#fff';
+    for(const f of F){f.s+=dt*.9;f.y+=f.v*dt;f.x+=(Math.sin(f.s)*f.k+wind*f.r)*dt;
+      if(f.y>H+6)Object.assign(f,flake(-6));if(f.x>W+6)f.x=-6;if(f.x<-6)f.x=W+6;
+      x.globalAlpha=f.a;x.beginPath();x.arc(f.x,f.y,f.r,0,6.3);x.fill()}};
+  const loop=t=>{if(!document.documentElement.classList.contains('xmas'))return;
+    const dt=Math.min((t-last)/1000,.05);last=t;wind=Math.sin(t/5200)*7;draw(dt);requestAnimationFrame(loop)};
+  addEventListener('resize',size);size();if(!still)requestAnimationFrame(loop);
 }
 </script>
 </body>
